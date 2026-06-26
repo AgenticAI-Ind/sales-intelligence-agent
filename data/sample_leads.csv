@@ -1,0 +1,26 @@
+lead_id,company_name,industry,company_size,annual_revenue,website_visits,email_opens,email_clicks,content_downloads,demo_requested,contact_name,contact_email,contact_title,lead_source,days_since_first_contact,converted
+LEAD-001,Acme Corporation,technology,500,10000000,15,8,3,2,true,John Doe,john.doe@acme.com,VP of Engineering,webinar,7,1
+LEAD-002,TechStart Inc,technology,150,3000000,22,12,6,4,true,Jane Smith,jane.smith@techstart.com,CTO,referral,3,1
+LEAD-003,Global Solutions,finance,2000,50000000,18,10,4,3,true,Bob Johnson,bob.j@globalsolutions.com,Director of IT,conference,5,1
+LEAD-004,Small Shop LLC,retail,25,500000,3,1,0,0,false,Mike Brown,mike@smallshop.com,Owner,cold_outreach,45,0
+LEAD-005,Enterprise Corp,technology,5000,100000000,25,15,8,5,true,Sarah Wilson,sarah.w@enterprise.com,CEO,referral,2,1
+LEAD-006,MidMarket Co,manufacturing,800,15000000,12,6,2,1,false,Tom Davis,tom.d@midmarket.com,Operations Manager,email_campaign,14,1
+LEAD-007,Startup XYZ,technology,30,1000000,20,9,5,3,true,Lisa Garcia,lisa@startupxyz.com,Founder,demo_request,4,1
+LEAD-008,BigCorp International,finance,10000,500000000,8,3,1,0,false,David Lee,david.lee@bigcorp.com,VP Finance,paid_search,30,0
+LEAD-009,Local Business,retail,15,300000,2,0,0,0,false,Emma Martinez,emma@localbiz.com,Manager,organic_search,60,0
+LEAD-010,TechVentures Ltd,technology,250,8000000,16,7,3,2,true,Chris Anderson,chris@techventures.com,CTO,webinar,8,1
+LEAD-011,Healthcare Plus,healthcare,1200,25000000,14,8,3,2,false,Patricia Taylor,p.taylor@healthcareplus.com,Director,content_download,12,1
+LEAD-012,EduTech Solutions,education,400,5000000,19,11,5,4,true,Robert Thomas,robert@edutech.com,VP Product,free_trial,6,1
+LEAD-013,FinServices Group,finance,3000,75000000,11,5,2,1,false,Jennifer White,j.white@finservices.com,CFO,email_campaign,20,0
+LEAD-014,Retail Chain Inc,retail,5000,200000000,9,4,1,0,false,Michael Harris,m.harris@retailchain.com,IT Director,paid_search,35,0
+LEAD-015,Software House,technology,120,4000000,23,13,7,4,true,Amanda Clark,amanda@softwarehouse.com,CEO,referral,3,1
+LEAD-016,Consulting Firm,other,300,12000000,13,6,2,1,false,Daniel Lewis,d.lewis@consulting.com,Partner,conference,15,1
+LEAD-017,Manufacturing Co,manufacturing,1500,40000000,10,5,2,1,false,Jessica Robinson,j.robinson@mfg.com,VP Operations,email_campaign,25,0
+LEAD-018,Digital Agency,technology,80,2500000,21,10,5,3,true,Ryan Walker,ryan@digitalagency.com,Creative Director,webinar,5,1
+LEAD-019,Real Estate Group,real_estate,200,18000000,7,3,1,0,false,Nicole Hall,nicole@realestate.com,Managing Director,organic_search,40,0
+LEAD-020,Cloud Services,technology,600,20000000,17,9,4,3,true,Kevin Allen,kevin@cloudservices.com,VP Engineering,demo_request,4,1
+LEAD-021,Small Biz,retail,10,200000,1,0,0,0,false,Laura Young,laura@smallbiz.com,Owner,cold_outreach,70,0
+LEAD-022,InnovateTech,technology,350,12000000,20,11,6,4,true,Brian King,brian@innovatetech.com,CTO,free_trial,7,1
+LEAD-023,Finance Solutions,finance,800,30000000,12,7,3,2,true,Melissa Wright,melissa@finsolutions.com,Director,webinar,9,1
+LEAD-024,Large Enterprise,technology,8000,400000000,6,2,0,0,false,Steven Lopez,s.lopez@largeent.com,CIO,paid_search,50,0
+LEAD-025,GrowthCo,technology,180,6000000,19,10,5,3,true,Rachel Hill,rachel@growthco.com,VP Sales,referral,5,1

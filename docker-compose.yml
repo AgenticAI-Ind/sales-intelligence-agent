@@ -1,0 +1,140 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: sales-intelligence-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-salesagent}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-salesagent123}
+      POSTGRES_DB: ${POSTGRES_DB:-salesintelligence}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-salesagent}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sales-intelligence-network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: sales-intelligence-redis
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-}
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sales-intelligence-network
+
+  # Sales Intelligence Agent API
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sales-intelligence-api
+    environment:
+      # Application
+      DEBUG: ${DEBUG:-false}
+      HOST: 0.0.0.0
+      PORT: 8000
+
+      # Database
+      POSTGRES_USER: ${POSTGRES_USER:-salesagent}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-salesagent123}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-salesintelligence}
+
+      # Redis
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+
+      # CRM
+      SALESFORCE_INSTANCE_URL: ${SALESFORCE_INSTANCE_URL:-}
+      SALESFORCE_ACCESS_TOKEN: ${SALESFORCE_ACCESS_TOKEN:-}
+      HUBSPOT_API_KEY: ${HUBSPOT_API_KEY:-}
+
+      # Enrichment
+      CLEARBIT_API_KEY: ${CLEARBIT_API_KEY:-}
+      HUNTER_API_KEY: ${HUNTER_API_KEY:-}
+    ports:
+      - "${PORT:-8000}:8000"
+    volumes:
+      - ./models:/app/models
+      - ./logs:/app/logs
+      - ./uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    networks:
+      - sales-intelligence-network
+
+  # PGAdmin (Optional - for database management)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: sales-intelligence-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@salesintelligence.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin123}
+      PGADMIN_LISTEN_PORT: 80
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+    profiles:
+      - tools
+    networks:
+      - sales-intelligence-network
+
+  # Redis Commander (Optional - for Redis management)
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: sales-intelligence-redis-commander
+    environment:
+      REDIS_HOSTS: local:redis:6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    ports:
+      - "${REDIS_COMMANDER_PORT:-8081}:8081"
+    depends_on:
+      - redis
+    profiles:
+      - tools
+    networks:
+      - sales-intelligence-network
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+
+networks:
+  sales-intelligence-network:
+    driver: bridge
